@@ -1197,167 +1197,19 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	wxBoxSizer* bSizer71;
 	bSizer71 = new wxBoxSizer( wxVERTICAL );
 
+	m_meshTab_viewport_auiToolBar = new wxAuiToolBar( m_panel63, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxAUI_TB_HORZ_LAYOUT );
+	m_meshTab_viewport_0_tool = m_meshTab_viewport_auiToolBar->AddTool( wxID_ANY, wxT("tool"), wxBitmap( wxT("icons/camera_angle_0.png"), wxBITMAP_TYPE_ANY ), wxNullBitmap, wxITEM_RADIO, wxEmptyString, wxEmptyString, NULL );
+
+	m_meshTab_viewport_1_tool = m_meshTab_viewport_auiToolBar->AddTool( wxID_ANY, wxT("tool"), wxBitmap( wxT("icons/camera_angle_1.png"), wxBITMAP_TYPE_ANY ), wxNullBitmap, wxITEM_RADIO, wxEmptyString, wxEmptyString, NULL );
+
+	m_meshTab_viewport_2_tool = m_meshTab_viewport_auiToolBar->AddTool( wxID_ANY, wxT("tool"), wxBitmap( wxT("icons/camera_angle_2.png"), wxBITMAP_TYPE_ANY ), wxNullBitmap, wxITEM_RADIO, wxEmptyString, wxEmptyString, NULL );
+
+	m_meshTab_viewport_auiToolBar->Realize();
+
+	bSizer71->Add( m_meshTab_viewport_auiToolBar, 0, wxALL|wxEXPAND, 5 );
+
 	m_mesh_animationPreview_panel = new wxPanel( m_panel63, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE|wxTAB_TRAVERSAL );
 	bSizer71->Add( m_mesh_animationPreview_panel, 1, wxEXPAND | wxALL, 5 );
-
-	m_toolBar2 = new wxToolBar( m_panel63, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTB_HORIZONTAL );
-	m_mesh_meshAnimation_play_tool = m_toolBar2->AddTool( wxID_ANY, wxT("tool"), wxBitmap( wxT("icons/play.png"), wxBITMAP_TYPE_ANY ), wxNullBitmap, wxITEM_NORMAL, wxT("Play Selected Animation"), wxEmptyString, NULL );
-
-	m_mesh_meshAnimation_stop_tool = m_toolBar2->AddTool( wxID_ANY, wxT("tool"), wxBitmap( wxT("icons/stop.png"), wxBITMAP_TYPE_ANY ), wxNullBitmap, wxITEM_NORMAL, wxT("Stop Playing Animation"), wxEmptyString, NULL );
-
-	m_toolBar2->Realize();
-
-	bSizer71->Add( m_toolBar2, 0, wxEXPAND, 5 );
-
-	m_panel43 = new wxPanel( m_panel63, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE|wxTAB_TRAVERSAL );
-	m_panel43->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_GRAYTEXT ) );
-
-	wxBoxSizer* bSizer75;
-	bSizer75 = new wxBoxSizer( wxVERTICAL );
-
-	wxBoxSizer* bSizer76;
-	bSizer76 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_panel46 = new wxPanel( m_panel43, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
-	wxBoxSizer* bSizer77;
-	bSizer77 = new wxBoxSizer( wxVERTICAL );
-
-	m_staticText33 = new wxStaticText( m_panel46, wxID_ANY, wxT("Animations"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText33->Wrap( -1 );
-	m_staticText33->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer77->Add( m_staticText33, 0, wxALL, 5 );
-
-	wxBoxSizer* bSizer781;
-	bSizer781 = new wxBoxSizer( wxHORIZONTAL );
-
-	wxBoxSizer* bSizer82;
-	bSizer82 = new wxBoxSizer( wxVERTICAL );
-
-	m_mesh_newAnimation_button = new wxButton( m_panel46, wxID_ANY, wxT("New"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_mesh_newAnimation_button->SetToolTip( wxT("Create New Animation") );
-
-	bSizer82->Add( m_mesh_newAnimation_button, 0, wxALL, 5 );
-
-	m_mesh_deleteAnimation_button = new wxButton( m_panel46, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_mesh_deleteAnimation_button->SetToolTip( wxT("Delete Selected Animation") );
-
-	bSizer82->Add( m_mesh_deleteAnimation_button, 0, wxALL, 5 );
-
-
-	bSizer781->Add( bSizer82, 1, wxEXPAND, 5 );
-
-	m_mesh_meshAnimation_listBox = new wxListBox( m_panel46, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
-	bSizer781->Add( m_mesh_meshAnimation_listBox, 4, wxALL|wxEXPAND, 5 );
-
-
-	bSizer77->Add( bSizer781, 1, wxEXPAND, 5 );
-
-
-	m_panel46->SetSizer( bSizer77 );
-	m_panel46->Layout();
-	bSizer77->Fit( m_panel46 );
-	bSizer76->Add( m_panel46, 1, wxEXPAND | wxALL, 5 );
-
-	m_panel451 = new wxPanel( m_panel43, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
-	wxBoxSizer* bSizer713;
-	bSizer713 = new wxBoxSizer( wxVERTICAL );
-
-	wxBoxSizer* bSizer721;
-	bSizer721 = new wxBoxSizer( wxVERTICAL );
-
-
-	bSizer721->Add( 0, 0, 1, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer731;
-	bSizer731 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_staticText27 = new wxStaticText( m_panel451, wxID_ANY, wxT("Animation ID"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText27->Wrap( -1 );
-	m_staticText27->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer731->Add( m_staticText27, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
-
-	m_mesh_animationID_textCtrl = new wxTextCtrl( m_panel451, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer731->Add( m_mesh_animationID_textCtrl, 2, wxALL, 5 );
-
-
-	bSizer731->Add( 0, 0, 3, wxEXPAND, 5 );
-
-
-	bSizer721->Add( bSizer731, 1, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer7311;
-	bSizer7311 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_staticText271 = new wxStaticText( m_panel451, wxID_ANY, wxT("Start Frame"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText271->Wrap( -1 );
-	m_staticText271->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer7311->Add( m_staticText271, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
-
-	m_mesh_animationStartFrame_spinCtrl = new wxSpinCtrl( m_panel451, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
-	bSizer7311->Add( m_mesh_animationStartFrame_spinCtrl, 2, wxALL, 5 );
-
-
-	bSizer7311->Add( 0, 0, 3, wxEXPAND, 5 );
-
-
-	bSizer721->Add( bSizer7311, 0, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer73111;
-	bSizer73111 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_staticText2711 = new wxStaticText( m_panel451, wxID_ANY, wxT("End Frame"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText2711->Wrap( -1 );
-	m_staticText2711->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer73111->Add( m_staticText2711, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
-
-	m_mesh_animationEndFrame_spinCtrl = new wxSpinCtrl( m_panel451, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
-	bSizer73111->Add( m_mesh_animationEndFrame_spinCtrl, 2, wxALL, 5 );
-
-
-	bSizer73111->Add( 0, 0, 3, wxEXPAND, 5 );
-
-
-	bSizer721->Add( bSizer73111, 0, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer73112;
-	bSizer73112 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_staticText2712 = new wxStaticText( m_panel451, wxID_ANY, wxT("Speed"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText2712->Wrap( -1 );
-	m_staticText2712->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer73112->Add( m_staticText2712, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
-
-	m_mesh_animationSpeed_spinCtrl = new wxSpinCtrl( m_panel451, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
-	bSizer73112->Add( m_mesh_animationSpeed_spinCtrl, 2, wxALL, 5 );
-
-
-	bSizer73112->Add( 0, 0, 3, wxEXPAND, 5 );
-
-
-	bSizer721->Add( bSizer73112, 0, wxEXPAND, 5 );
-
-
-	bSizer713->Add( bSizer721, 0, wxEXPAND, 5 );
-
-
-	m_panel451->SetSizer( bSizer713 );
-	m_panel451->Layout();
-	bSizer713->Fit( m_panel451 );
-	bSizer76->Add( m_panel451, 1, wxEXPAND | wxALL, 5 );
-
-
-	bSizer75->Add( bSizer76, 1, wxEXPAND, 5 );
-
-
-	m_panel43->SetSizer( bSizer75 );
-	m_panel43->Layout();
-	bSizer75->Fit( m_panel43 );
-	bSizer71->Add( m_panel43, 1, wxEXPAND | wxALL, 5 );
 
 
 	m_panel63->SetSizer( bSizer71 );
@@ -1424,7 +1276,8 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	bSizer881->Fit( m_panel33 );
 	bSizer69->Add( m_panel33, 0, wxEXPAND | wxALL, 5 );
 
-	m_panel34 = new wxPanel( m_panel41, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE|wxTAB_TRAVERSAL );
+	m_auinotebook31 = new wxAuiNotebook( m_panel41, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxAUI_NB_TAB_FIXED_WIDTH );
+	m_panel34 = new wxPanel( m_auinotebook31, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_SIMPLE|wxTAB_TRAVERSAL );
 	m_panel34->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_GRAYTEXT ) );
 
 	wxBoxSizer* bSizer83;
@@ -1432,12 +1285,6 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 
 	wxBoxSizer* bSizer89;
 	bSizer89 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_staticText323 = new wxStaticText( m_panel34, wxID_ANY, wxT("Materials"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText323->Wrap( -1 );
-	m_staticText323->SetForegroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT ) );
-
-	bSizer89->Add( m_staticText323, 0, wxALL, 5 );
 
 
 	bSizer83->Add( bSizer89, 0, wxEXPAND, 5 );
@@ -1448,6 +1295,16 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	m_panel35 = new wxPanel( m_panel34, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
 	wxBoxSizer* bSizer88;
 	bSizer88 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_bpButton13 = new wxBitmapButton( m_panel35, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|wxBORDER_NONE );
+
+	m_bpButton13->SetBitmap( wxBitmap( wxT("icons/material.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer88->Add( m_bpButton13, 0, wxALL, 5 );
+
+	m_bpButton14 = new wxBitmapButton( m_panel35, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|wxBORDER_NONE );
+
+	m_bpButton14->SetBitmap( wxBitmap( wxT("icons/empty-set.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer88->Add( m_bpButton14, 0, wxALL, 5 );
 
 
 	m_panel35->SetSizer( bSizer88 );
@@ -1469,32 +1326,6 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	wxBoxSizer* bSizer144;
 	bSizer144 = new wxBoxSizer( wxHORIZONTAL );
 
-	wxBoxSizer* bSizer143;
-	bSizer143 = new wxBoxSizer( wxVERTICAL );
-
-	m_button51 = new wxButton( m_setMaterial_scrolledWindow, wxID_ANY, wxT("Add"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_button51->SetToolTip( wxT("Add Material to Mesh") );
-
-	bSizer143->Add( m_button51, 0, wxALL, 5 );
-
-	m_button52 = new wxButton( m_setMaterial_scrolledWindow, wxID_ANY, wxT("Remove"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_button52->SetToolTip( wxT("Remove Material from Mesh") );
-
-	bSizer143->Add( m_button52, 0, wxALL, 5 );
-
-	m_button53 = new wxButton( m_setMaterial_scrolledWindow, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_button53->SetToolTip( wxT("Set Selected Material Slot") );
-
-	bSizer143->Add( m_button53, 0, wxALL, 5 );
-
-	m_clear_button = new wxButton( m_setMaterial_scrolledWindow, wxID_ANY, wxT("UnSet"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_clear_button->SetToolTip( wxT("Clear the Selected Material Slot") );
-
-	bSizer143->Add( m_clear_button, 0, wxALL, 5 );
-
-
-	bSizer144->Add( bSizer143, 0, wxEXPAND, 5 );
-
 	m_mesh_materialList_listBox = new wxListBox( m_setMaterial_scrolledWindow, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
 	bSizer144->Add( m_mesh_materialList_listBox, 1, wxALL|wxEXPAND, 5 );
 
@@ -1514,13 +1345,113 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	m_panel34->SetSizer( bSizer83 );
 	m_panel34->Layout();
 	bSizer83->Fit( m_panel34 );
-	bSizer69->Add( m_panel34, 1, wxEXPAND | wxALL, 5 );
+	m_auinotebook31->AddPage( m_panel34, wxT("Materials"), true, wxNullBitmap );
+	m_panel65 = new wxPanel( m_auinotebook31, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
+	wxBoxSizer* bSizer2941;
+	bSizer2941 = new wxBoxSizer( wxVERTICAL );
+
+	wxBoxSizer* bSizer2951;
+	bSizer2951 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_bpButton8 = new wxBitmapButton( m_panel65, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0|wxBORDER_NONE );
+
+	m_bpButton8->SetBitmap( wxBitmap( wxT("icons/new_ani.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer2951->Add( m_bpButton8, 0, wxALL|wxEXPAND, 5 );
+
+	m_bpButton9 = new wxBitmapButton( m_panel65, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0|wxBORDER_NONE );
+
+	m_bpButton9->SetBitmap( wxBitmap( wxT("icons/delete_ani.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer2951->Add( m_bpButton9, 0, wxALL|wxEXPAND, 5 );
+
+	m_bpButton10 = new wxBitmapButton( m_panel65, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0|wxBORDER_NONE );
+
+	m_bpButton10->SetBitmap( wxBitmap( wxT("icons/edit_pencil_icon.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer2951->Add( m_bpButton10, 0, wxALL|wxEXPAND, 5 );
+
+	m_bpButton11 = new wxBitmapButton( m_panel65, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|wxBORDER_NONE );
+
+	m_bpButton11->SetBitmap( wxBitmap( wxT("icons/play.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer2951->Add( m_bpButton11, 0, wxALL, 5 );
+
+	m_bpButton12 = new wxBitmapButton( m_panel65, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|wxBORDER_NONE );
+
+	m_bpButton12->SetBitmap( wxBitmap( wxT("icons/stop.png"), wxBITMAP_TYPE_ANY ) );
+	bSizer2951->Add( m_bpButton12, 0, wxALL, 5 );
+
+
+	bSizer2941->Add( bSizer2951, 0, wxEXPAND, 5 );
+
+	m_staticline2 = new wxStaticLine( m_panel65, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
+	bSizer2941->Add( m_staticline2, 0, wxEXPAND | wxALL, 5 );
+
+	wxBoxSizer* bSizer2962;
+	bSizer2962 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText134 = new wxStaticText( m_panel65, wxID_ANY, wxT("Animation"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText134->Wrap( -1 );
+	bSizer2962->Add( m_staticText134, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_meshAnimation_comboBox = new wxComboBox( m_panel65, wxID_ANY, wxT("Combo!"), wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
+	bSizer2962->Add( m_meshAnimation_comboBox, 2, wxALL, 5 );
+
+
+	bSizer2941->Add( bSizer2962, 0, wxEXPAND, 5 );
+
+	m_staticline3 = new wxStaticLine( m_panel65, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
+	bSizer2941->Add( m_staticline3, 0, wxEXPAND | wxALL, 5 );
+
+	wxBoxSizer* bSizer297;
+	bSizer297 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText135 = new wxStaticText( m_panel65, wxID_ANY, wxT("Start Frame"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText135->Wrap( -1 );
+	bSizer297->Add( m_staticText135, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_mesh_animationStartFrame_spinCtrl = new wxSpinCtrl( m_panel65, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
+	bSizer297->Add( m_mesh_animationStartFrame_spinCtrl, 2, wxALL, 5 );
+
+
+	bSizer2941->Add( bSizer297, 0, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer298;
+	bSizer298 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText136 = new wxStaticText( m_panel65, wxID_ANY, wxT("End Frame"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText136->Wrap( -1 );
+	bSizer298->Add( m_staticText136, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_mesh_animationEndFrame_spinCtrl = new wxSpinCtrl( m_panel65, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
+	bSizer298->Add( m_mesh_animationEndFrame_spinCtrl, 2, wxALL, 5 );
+
+
+	bSizer2941->Add( bSizer298, 0, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer299;
+	bSizer299 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText137 = new wxStaticText( m_panel65, wxID_ANY, wxT("Speed"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText137->Wrap( -1 );
+	bSizer299->Add( m_staticText137, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_mesh_animationSpeed_spinCtrl = new wxSpinCtrl( m_panel65, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 99999999, 0 );
+	bSizer299->Add( m_mesh_animationSpeed_spinCtrl, 2, wxALL, 5 );
+
+
+	bSizer2941->Add( bSizer299, 0, wxEXPAND, 5 );
+
+
+	m_panel65->SetSizer( bSizer2941 );
+	m_panel65->Layout();
+	bSizer2941->Fit( m_panel65 );
+	m_auinotebook31->AddPage( m_panel65, wxT("Animations"), false, wxNullBitmap );
+
+	bSizer69->Add( m_auinotebook31, 1, wxEXPAND | wxALL, 5 );
 
 
 	m_panel41->SetSizer( bSizer69 );
 	m_panel41->Layout();
 	bSizer69->Fit( m_panel41 );
-	m_splitter61->SplitVertically( m_panel63, m_panel41, 1100 );
+	m_splitter61->SplitVertically( m_panel63, m_panel41, 919 );
 	bSizer61->Add( m_splitter61, 1, wxEXPAND, 5 );
 
 
@@ -2321,22 +2252,24 @@ Serenity3D_Frame::Serenity3D_Frame( wxWindow* parent, wxWindowID id, const wxStr
 	m_mesh_saveMesh_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Save_ButtonClick ), NULL, this );
 	m_mesh_removeMesh_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Remove_ButtonClick ), NULL, this );
 	m_mesh_mesh_listBox->Connect( wxEVT_COMMAND_LISTBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshList_Select ), NULL, this );
+	this->Connect( m_meshTab_viewport_0_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_0 ) );
+	this->Connect( m_meshTab_viewport_1_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_1 ) );
+	this->Connect( m_meshTab_viewport_2_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_2 ) );
 	m_mesh_animationPreview_panel->Connect( wxEVT_SIZE, wxSizeEventHandler( Serenity3D_Frame::OnAnimationPreviewSize ), NULL, this );
-	this->Connect( m_mesh_meshAnimation_play_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewPlay ) );
-	this->Connect( m_mesh_meshAnimation_stop_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewStop ) );
-	m_mesh_newAnimation_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_NewAnimation ), NULL, this );
-	m_mesh_deleteAnimation_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_DeleteAnimation ), NULL, this );
-	m_mesh_meshAnimation_listBox->Connect( wxEVT_COMMAND_LISTBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_AnimationList_Select ), NULL, this );
-	m_mesh_animationID_textCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Animation_AnimationID ), NULL, this );
+	m_mesh_meshID_textCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshID ), NULL, this );
+	m_mesh_meshCollider_comboBox->Connect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshCollider_Select ), NULL, this );
+	m_auinotebook31->Connect( wxEVT_COMMAND_AUINOTEBOOK_PAGE_CHANGED, wxAuiNotebookEventHandler( Serenity3D_Frame::OnMeshPropertiesNotebookChanged ), NULL, this );
+	m_bpButton13->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetMaterial ), NULL, this );
+	m_bpButton14->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Material_Clear ), NULL, this );
+	m_bpButton8->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_NewAnimation ), NULL, this );
+	m_bpButton9->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_DeleteAnimation ), NULL, this );
+	m_bpButton10->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetAnimationName ), NULL, this );
+	m_bpButton11->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewPlay ), NULL, this );
+	m_bpButton12->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewStop ), NULL, this );
+	m_meshAnimation_comboBox->Connect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_ActiveAnimation_ComboBox ), NULL, this );
 	m_mesh_animationStartFrame_spinCtrl->Connect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_StartFrame ), NULL, this );
 	m_mesh_animationEndFrame_spinCtrl->Connect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_EndFrame ), NULL, this );
 	m_mesh_animationSpeed_spinCtrl->Connect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_Speed ), NULL, this );
-	m_mesh_meshID_textCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshID ), NULL, this );
-	m_mesh_meshCollider_comboBox->Connect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshCollider_Select ), NULL, this );
-	m_button51->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_AddMaterial ), NULL, this );
-	m_button52->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_RemoveMaterial ), NULL, this );
-	m_button53->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetMaterial ), NULL, this );
-	m_clear_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Material_Clear ), NULL, this );
 	m_material_newMaterial_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_NewMaterial_ButtonClicked ), NULL, this );
 	m_material_loadMaterial_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_LoadMaterial_ButtonClicked ), NULL, this );
 	m_material_saveMaterial_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_SaveMaterial_ButtonClicked ), NULL, this );
@@ -2462,22 +2395,24 @@ Serenity3D_Frame::~Serenity3D_Frame()
 	m_mesh_saveMesh_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Save_ButtonClick ), NULL, this );
 	m_mesh_removeMesh_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Remove_ButtonClick ), NULL, this );
 	m_mesh_mesh_listBox->Disconnect( wxEVT_COMMAND_LISTBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshList_Select ), NULL, this );
+	this->Disconnect( m_meshTab_viewport_0_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_0 ) );
+	this->Disconnect( m_meshTab_viewport_1_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_1 ) );
+	this->Disconnect( m_meshTab_viewport_2_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::OnMeshViewport_2 ) );
 	m_mesh_animationPreview_panel->Disconnect( wxEVT_SIZE, wxSizeEventHandler( Serenity3D_Frame::OnAnimationPreviewSize ), NULL, this );
-	this->Disconnect( m_mesh_meshAnimation_play_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewPlay ) );
-	this->Disconnect( m_mesh_meshAnimation_stop_tool->GetId(), wxEVT_COMMAND_TOOL_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewStop ) );
-	m_mesh_newAnimation_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_NewAnimation ), NULL, this );
-	m_mesh_deleteAnimation_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_DeleteAnimation ), NULL, this );
-	m_mesh_meshAnimation_listBox->Disconnect( wxEVT_COMMAND_LISTBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_AnimationList_Select ), NULL, this );
-	m_mesh_animationID_textCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Animation_AnimationID ), NULL, this );
+	m_mesh_meshID_textCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshID ), NULL, this );
+	m_mesh_meshCollider_comboBox->Disconnect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshCollider_Select ), NULL, this );
+	m_auinotebook31->Disconnect( wxEVT_COMMAND_AUINOTEBOOK_PAGE_CHANGED, wxAuiNotebookEventHandler( Serenity3D_Frame::OnMeshPropertiesNotebookChanged ), NULL, this );
+	m_bpButton13->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetMaterial ), NULL, this );
+	m_bpButton14->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Material_Clear ), NULL, this );
+	m_bpButton8->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_NewAnimation ), NULL, this );
+	m_bpButton9->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_DeleteAnimation ), NULL, this );
+	m_bpButton10->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetAnimationName ), NULL, this );
+	m_bpButton11->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewPlay ), NULL, this );
+	m_bpButton12->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_previewStop ), NULL, this );
+	m_meshAnimation_comboBox->Disconnect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_ActiveAnimation_ComboBox ), NULL, this );
 	m_mesh_animationStartFrame_spinCtrl->Disconnect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_StartFrame ), NULL, this );
 	m_mesh_animationEndFrame_spinCtrl->Disconnect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_EndFrame ), NULL, this );
 	m_mesh_animationSpeed_spinCtrl->Disconnect( wxEVT_COMMAND_SPINCTRL_UPDATED, wxSpinEventHandler( Serenity3D_Frame::On_Mesh_Animation_Speed ), NULL, this );
-	m_mesh_meshID_textCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshID ), NULL, this );
-	m_mesh_meshCollider_comboBox->Disconnect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_MeshCollider_Select ), NULL, this );
-	m_button51->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_AddMaterial ), NULL, this );
-	m_button52->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_RemoveMaterial ), NULL, this );
-	m_button53->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_SetMaterial ), NULL, this );
-	m_clear_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Mesh_Material_Clear ), NULL, this );
 	m_material_newMaterial_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_NewMaterial_ButtonClicked ), NULL, this );
 	m_material_loadMaterial_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_LoadMaterial_ButtonClicked ), NULL, this );
 	m_material_saveMaterial_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( Serenity3D_Frame::On_Material_SaveMaterial_ButtonClicked ), NULL, this );
@@ -2552,11 +2487,11 @@ SetMeshMaterialLevel_Dialog::SetMeshMaterialLevel_Dialog( wxWindow* parent, wxWi
 
 	bSizer116->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_setMaterial_button = new wxButton( this, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer116->Add( m_setMaterial_button, 0, wxALL, 5 );
-
 	m_cancel_button = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer116->Add( m_cancel_button, 0, wxALL, 5 );
+
+	m_setMaterial_button = new wxButton( this, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer116->Add( m_setMaterial_button, 0, wxALL, 5 );
 
 
 	bSizer114->Add( bSizer116, 0, wxEXPAND, 5 );
@@ -2569,16 +2504,16 @@ SetMeshMaterialLevel_Dialog::SetMeshMaterialLevel_Dialog( wxWindow* parent, wxWi
 
 	// Connect Events
 	m_findMaterial_searchCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSearch ), NULL, this );
-	m_setMaterial_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSetMaterial ), NULL, this );
 	m_cancel_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnCancel ), NULL, this );
+	m_setMaterial_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSetMaterial ), NULL, this );
 }
 
 SetMeshMaterialLevel_Dialog::~SetMeshMaterialLevel_Dialog()
 {
 	// Disconnect Events
 	m_findMaterial_searchCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSearch ), NULL, this );
-	m_setMaterial_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSetMaterial ), NULL, this );
 	m_cancel_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnCancel ), NULL, this );
+	m_setMaterial_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshMaterialLevel_Dialog::OnSetMaterial ), NULL, this );
 
 }
 
@@ -2691,14 +2626,14 @@ ExitEditorAlert_Dialog::ExitEditorAlert_Dialog( wxWindow* parent, wxWindowID id,
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
 
+	m_button57 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer149->Add( m_button57, 0, wxALL, 5 );
+
 	m_button56 = new wxButton( this, wxID_ANY, wxT("Save"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer149->Add( m_button56, 0, wxALL, 5 );
 
 	m_button95 = new wxButton( this, wxID_ANY, wxT("Discard"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer149->Add( m_button95, 0, wxALL, 5 );
-
-	m_button57 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer149->Add( m_button57, 0, wxALL, 5 );
 
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
@@ -2714,17 +2649,17 @@ ExitEditorAlert_Dialog::ExitEditorAlert_Dialog( wxWindow* parent, wxWindowID id,
 	this->Centre( wxBOTH );
 
 	// Connect Events
+	m_button57->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnCancel ), NULL, this );
 	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnSave ), NULL, this );
 	m_button95->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnDiscard ), NULL, this );
-	m_button57->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnCancel ), NULL, this );
 }
 
 ExitEditorAlert_Dialog::~ExitEditorAlert_Dialog()
 {
 	// Disconnect Events
+	m_button57->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnCancel ), NULL, this );
 	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnSave ), NULL, this );
 	m_button95->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnDiscard ), NULL, this );
-	m_button57->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( ExitEditorAlert_Dialog::OnCancel ), NULL, this );
 
 }
 
@@ -2769,11 +2704,11 @@ AddTexture_Dialog::AddTexture_Dialog( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer117->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer117->Add( m_button21, 0, wxALL, 5 );
-
 	m_button22 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer117->Add( m_button22, 0, wxALL, 5 );
+
+	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer117->Add( m_button21, 0, wxALL, 5 );
 
 
 	bSizer115->Add( bSizer117, 0, wxEXPAND, 5 );
@@ -2795,8 +2730,8 @@ AddTexture_Dialog::AddTexture_Dialog( wxWindow* parent, wxWindowID id, const wxS
 	m_button20->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnLoad ), NULL, this );
 	m_button22->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnCancel ), NULL, this );
+	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnLoad ), NULL, this );
 }
 
 AddTexture_Dialog::~AddTexture_Dialog()
@@ -2806,8 +2741,8 @@ AddTexture_Dialog::~AddTexture_Dialog()
 	m_button20->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnLoad ), NULL, this );
 	m_button22->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnCancel ), NULL, this );
+	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddTexture_Dialog::OnLoad ), NULL, this );
 
 }
 
@@ -2834,11 +2769,11 @@ SetMaterialTextureLevel_Dialog::SetMaterialTextureLevel_Dialog( wxWindow* parent
 
 	bSizer116->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_setTexture_button = new wxButton( this, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer116->Add( m_setTexture_button, 0, wxALL, 5 );
-
 	m_cancel_button = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer116->Add( m_cancel_button, 0, wxALL, 5 );
+
+	m_setTexture_button = new wxButton( this, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer116->Add( m_setTexture_button, 0, wxALL, 5 );
 
 
 	bSizer114->Add( bSizer116, 0, wxEXPAND, 5 );
@@ -2851,16 +2786,16 @@ SetMaterialTextureLevel_Dialog::SetMaterialTextureLevel_Dialog( wxWindow* parent
 
 	// Connect Events
 	m_findTexture_searchCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSearch ), NULL, this );
-	m_setTexture_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSetTexture ), NULL, this );
 	m_cancel_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnCancel ), NULL, this );
+	m_setTexture_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSetTexture ), NULL, this );
 }
 
 SetMaterialTextureLevel_Dialog::~SetMaterialTextureLevel_Dialog()
 {
 	// Disconnect Events
 	m_findTexture_searchCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSearch ), NULL, this );
-	m_setTexture_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSetTexture ), NULL, this );
 	m_cancel_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnCancel ), NULL, this );
+	m_setTexture_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialTextureLevel_Dialog::OnSetTexture ), NULL, this );
 
 }
 
@@ -2893,6 +2828,9 @@ SetMaterialPreviewMesh_Dialog::SetMaterialPreviewMesh_Dialog( wxWindow* parent, 
 
 	bSizer126->Add( 0, 0, 1, wxEXPAND, 5 );
 
+	m_cancel_button = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer126->Add( m_cancel_button, 1, wxALL, 5 );
+
 	m_setMesh_button = new wxButton( this, wxID_ANY, wxT("Set Mesh"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer126->Add( m_setMesh_button, 1, wxALL, 5 );
 
@@ -2901,9 +2839,6 @@ SetMaterialPreviewMesh_Dialog::SetMaterialPreviewMesh_Dialog( wxWindow* parent, 
 
 	m_sphere_button = new wxButton( this, wxID_ANY, wxT("Default Sphere"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer126->Add( m_sphere_button, 1, wxALL, 5 );
-
-	m_cancel_button = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer126->Add( m_cancel_button, 1, wxALL, 5 );
 
 
 	bSizer124->Add( bSizer126, 0, wxEXPAND, 5 );
@@ -2916,20 +2851,20 @@ SetMaterialPreviewMesh_Dialog::SetMaterialPreviewMesh_Dialog( wxWindow* parent, 
 
 	// Connect Events
 	m_findMesh_searchCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnSearch ), NULL, this );
+	m_cancel_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnCancel ), NULL, this );
 	m_setMesh_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnSetMesh ), NULL, this );
 	m_cube_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnDefaultCube ), NULL, this );
 	m_sphere_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnDefaultSphere ), NULL, this );
-	m_cancel_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnCancel ), NULL, this );
 }
 
 SetMaterialPreviewMesh_Dialog::~SetMaterialPreviewMesh_Dialog()
 {
 	// Disconnect Events
 	m_findMesh_searchCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnSearch ), NULL, this );
+	m_cancel_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnCancel ), NULL, this );
 	m_setMesh_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnSetMesh ), NULL, this );
 	m_cube_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnDefaultCube ), NULL, this );
 	m_sphere_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnDefaultSphere ), NULL, this );
-	m_cancel_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMaterialPreviewMesh_Dialog::OnCancel ), NULL, this );
 
 }
 
@@ -3013,11 +2948,11 @@ MaterialPreviewSettings_Dialog::MaterialPreviewSettings_Dialog( wxWindow* parent
 
 	bSizer135->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_apply_button = new wxButton( this, wxID_ANY, wxT("Apply"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer135->Add( m_apply_button, 0, wxALL, 5 );
-
 	m_cancel_button = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer135->Add( m_cancel_button, 0, wxALL, 5 );
+
+	m_apply_button = new wxButton( this, wxID_ANY, wxT("Apply"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer135->Add( m_apply_button, 0, wxALL, 5 );
 
 
 	bSizer130->Add( bSizer135, 0, wxEXPAND, 5 );
@@ -3029,15 +2964,15 @@ MaterialPreviewSettings_Dialog::MaterialPreviewSettings_Dialog( wxWindow* parent
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_apply_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnApply ), NULL, this );
 	m_cancel_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnCancel ), NULL, this );
+	m_apply_button->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnApply ), NULL, this );
 }
 
 MaterialPreviewSettings_Dialog::~MaterialPreviewSettings_Dialog()
 {
 	// Disconnect Events
-	m_apply_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnApply ), NULL, this );
 	m_cancel_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnCancel ), NULL, this );
+	m_apply_button->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MaterialPreviewSettings_Dialog::OnApply ), NULL, this );
 
 }
 
@@ -3082,11 +3017,11 @@ AddMaterial_Dialog::AddMaterial_Dialog( wxWindow* parent, wxWindowID id, const w
 
 	bSizer117->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer117->Add( m_button21, 0, wxALL, 5 );
-
 	m_button22 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer117->Add( m_button22, 0, wxALL, 5 );
+
+	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer117->Add( m_button21, 0, wxALL, 5 );
 
 
 	bSizer115->Add( bSizer117, 0, wxEXPAND, 5 );
@@ -3108,8 +3043,8 @@ AddMaterial_Dialog::AddMaterial_Dialog( wxWindow* parent, wxWindowID id, const w
 	m_button20->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnLoad ), NULL, this );
 	m_button22->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnCancel ), NULL, this );
+	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnLoad ), NULL, this );
 }
 
 AddMaterial_Dialog::~AddMaterial_Dialog()
@@ -3119,8 +3054,8 @@ AddMaterial_Dialog::~AddMaterial_Dialog()
 	m_button20->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnLoad ), NULL, this );
 	m_button22->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnCancel ), NULL, this );
+	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMaterial_Dialog::OnLoad ), NULL, this );
 
 }
 
@@ -3165,11 +3100,11 @@ AddMesh_Dialog::AddMesh_Dialog( wxWindow* parent, wxWindowID id, const wxString&
 
 	bSizer117->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer117->Add( m_button21, 0, wxALL, 5 );
-
 	m_button22 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer117->Add( m_button22, 0, wxALL, 5 );
+
+	m_button21 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer117->Add( m_button21, 0, wxALL, 5 );
 
 
 	bSizer115->Add( bSizer117, 0, wxEXPAND, 5 );
@@ -3191,8 +3126,8 @@ AddMesh_Dialog::AddMesh_Dialog( wxWindow* parent, wxWindowID id, const wxString&
 	m_button20->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnLoad ), NULL, this );
 	m_button22->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnCancel ), NULL, this );
+	m_button21->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnLoad ), NULL, this );
 }
 
 AddMesh_Dialog::~AddMesh_Dialog()
@@ -3202,8 +3137,8 @@ AddMesh_Dialog::~AddMesh_Dialog()
 	m_button20->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnDeselectAll ), NULL, this );
 	m_button23->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnShowDuplicates ), NULL, this );
 	m_button24->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnHideDuplicates ), NULL, this );
-	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnLoad ), NULL, this );
 	m_button22->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnCancel ), NULL, this );
+	m_button21->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( AddMesh_Dialog::OnLoad ), NULL, this );
 
 }
 
@@ -3246,11 +3181,11 @@ AddArchiveSource_Dialog::AddArchiveSource_Dialog( wxWindow* parent, wxWindowID i
 
 	bSizer162->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button72 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer162->Add( m_button72, 0, wxALL, 5 );
-
 	m_button73 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer162->Add( m_button73, 0, wxALL, 5 );
+
+	m_button72 = new wxButton( this, wxID_ANY, wxT("Load"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer162->Add( m_button72, 0, wxALL, 5 );
 
 
 	bSizer159->Add( bSizer162, 0, wxEXPAND, 5 );
@@ -3305,11 +3240,11 @@ CreateStageGroup_Dialog::CreateStageGroup_Dialog( wxWindow* parent, wxWindowID i
 
 	bSizer145->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button54 = new wxButton( this, wxID_ANY, wxT("Create"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer145->Add( m_button54, 0, wxALL, 5 );
-
 	m_button55 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer145->Add( m_button55, 0, wxALL, 5 );
+
+	m_button54 = new wxButton( this, wxID_ANY, wxT("Create"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer145->Add( m_button54, 0, wxALL, 5 );
 
 
 	bSizer164->Add( bSizer145, 0, wxEXPAND, 5 );
@@ -3321,15 +3256,15 @@ CreateStageGroup_Dialog::CreateStageGroup_Dialog( wxWindow* parent, wxWindowID i
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_button54->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCreate ), NULL, this );
 	m_button55->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCancel ), NULL, this );
+	m_button54->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCreate ), NULL, this );
 }
 
 CreateStageGroup_Dialog::~CreateStageGroup_Dialog()
 {
 	// Disconnect Events
-	m_button54->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCreate ), NULL, this );
 	m_button55->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCancel ), NULL, this );
+	m_button54->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( CreateStageGroup_Dialog::OnCreate ), NULL, this );
 
 }
 
@@ -3381,11 +3316,11 @@ DeleteGroupAlert_Dialog::DeleteGroupAlert_Dialog( wxWindow* parent, wxWindowID i
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer149->Add( m_button56, 0, wxALL, 5 );
-
 	m_button57 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer149->Add( m_button57, 0, wxALL, 5 );
+
+	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer149->Add( m_button56, 0, wxALL, 5 );
 
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
@@ -3401,15 +3336,15 @@ DeleteGroupAlert_Dialog::DeleteGroupAlert_Dialog( wxWindow* parent, wxWindowID i
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnDelete ), NULL, this );
 }
 
 DeleteGroupAlert_Dialog::~DeleteGroupAlert_Dialog()
 {
 	// Disconnect Events
-	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteGroupAlert_Dialog::OnDelete ), NULL, this );
 
 }
 
@@ -3518,11 +3453,11 @@ EditStageGroup_Dialog::EditStageGroup_Dialog( wxWindow* parent, wxWindowID id, c
 
 	bSizer157->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button64 = new wxButton( this, wxID_ANY, wxT("Apply"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer157->Add( m_button64, 0, wxALL, 5 );
-
 	m_button65 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer157->Add( m_button65, 0, wxALL, 5 );
+
+	m_button64 = new wxButton( this, wxID_ANY, wxT("Apply"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer157->Add( m_button64, 0, wxALL, 5 );
 
 
 	bSizer150->Add( bSizer157, 0, wxEXPAND, 5 );
@@ -3540,8 +3475,8 @@ EditStageGroup_Dialog::EditStageGroup_Dialog( wxWindow* parent, wxWindowID id, c
 	m_button63->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnRemove ), NULL, this );
 	m_button60->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnGroupSelectAll ), NULL, this );
 	m_button61->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnGroupDeselectAll ), NULL, this );
-	m_button64->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnApply ), NULL, this );
 	m_button65->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnCancel ), NULL, this );
+	m_button64->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnApply ), NULL, this );
 }
 
 EditStageGroup_Dialog::~EditStageGroup_Dialog()
@@ -3553,8 +3488,8 @@ EditStageGroup_Dialog::~EditStageGroup_Dialog()
 	m_button63->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnRemove ), NULL, this );
 	m_button60->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnGroupSelectAll ), NULL, this );
 	m_button61->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnGroupDeselectAll ), NULL, this );
-	m_button64->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnApply ), NULL, this );
 	m_button65->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnCancel ), NULL, this );
+	m_button64->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( EditStageGroup_Dialog::OnApply ), NULL, this );
 
 }
 
@@ -3584,11 +3519,11 @@ NewStage_Dialog::NewStage_Dialog( wxWindow* parent, wxWindowID id, const wxStrin
 
 	bSizer163->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button67 = new wxButton( this, wxID_ANY, wxT("Create"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer163->Add( m_button67, 0, wxALL, 5 );
-
 	m_button68 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer163->Add( m_button68, 0, wxALL, 5 );
+
+	m_button67 = new wxButton( this, wxID_ANY, wxT("Create"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer163->Add( m_button67, 0, wxALL, 5 );
 
 
 	bSizer161->Add( bSizer163, 0, wxEXPAND, 5 );
@@ -3600,15 +3535,15 @@ NewStage_Dialog::NewStage_Dialog( wxWindow* parent, wxWindowID id, const wxStrin
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_button67->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCreate ), NULL, this );
 	m_button68->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCancel ), NULL, this );
+	m_button67->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCreate ), NULL, this );
 }
 
 NewStage_Dialog::~NewStage_Dialog()
 {
 	// Disconnect Events
-	m_button67->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCreate ), NULL, this );
 	m_button68->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCancel ), NULL, this );
+	m_button67->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewStage_Dialog::OnCreate ), NULL, this );
 
 }
 
@@ -3660,11 +3595,11 @@ DeleteStageAlert_Dialog::DeleteStageAlert_Dialog( wxWindow* parent, wxWindowID i
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer149->Add( m_button56, 0, wxALL, 5 );
-
 	m_button57 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer149->Add( m_button57, 0, wxALL, 5 );
+
+	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer149->Add( m_button56, 0, wxALL, 5 );
 
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
@@ -3680,15 +3615,15 @@ DeleteStageAlert_Dialog::DeleteStageAlert_Dialog( wxWindow* parent, wxWindowID i
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnDelete ), NULL, this );
 }
 
 DeleteStageAlert_Dialog::~DeleteStageAlert_Dialog()
 {
 	// Disconnect Events
-	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteStageAlert_Dialog::OnDelete ), NULL, this );
 
 }
 
@@ -3740,11 +3675,11 @@ DeleteActorAlert_Dialog::DeleteActorAlert_Dialog( wxWindow* parent, wxWindowID i
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer149->Add( m_button56, 0, wxALL, 5 );
-
 	m_button57 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer149->Add( m_button57, 0, wxALL, 5 );
+
+	m_button56 = new wxButton( this, wxID_ANY, wxT("Delete"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer149->Add( m_button56, 0, wxALL, 5 );
 
 
 	bSizer149->Add( 0, 0, 1, wxEXPAND, 5 );
@@ -3760,15 +3695,15 @@ DeleteActorAlert_Dialog::DeleteActorAlert_Dialog( wxWindow* parent, wxWindowID i
 	this->Centre( wxBOTH );
 
 	// Connect Events
-	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnDelete ), NULL, this );
 }
 
 DeleteActorAlert_Dialog::~DeleteActorAlert_Dialog()
 {
 	// Disconnect Events
-	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnDelete ), NULL, this );
 	m_button57->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnCancel ), NULL, this );
+	m_button56->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DeleteActorAlert_Dialog::OnDelete ), NULL, this );
 
 }
 
@@ -5183,5 +5118,113 @@ FXVariable_Dialog::~FXVariable_Dialog()
 	m_variable_comboBox->Disconnect( wxEVT_COMMAND_COMBOBOX_SELECTED, wxCommandEventHandler( FXVariable_Dialog::OnVariableChange ), NULL, this );
 	m_button100->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( FXVariable_Dialog::OnCancel ), NULL, this );
 	m_button99->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( FXVariable_Dialog::OnSet ), NULL, this );
+
+}
+
+NewMeshAnimation_Dialog::NewMeshAnimation_Dialog( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
+{
+	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+
+	wxBoxSizer* bSizer299;
+	bSizer299 = new wxBoxSizer( wxVERTICAL );
+
+	wxBoxSizer* bSizer300;
+	bSizer300 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText137 = new wxStaticText( this, wxID_ANY, wxT("Animation ID"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText137->Wrap( -1 );
+	bSizer300->Add( m_staticText137, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_animationID_textCtrl = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer300->Add( m_animationID_textCtrl, 1, wxALL|wxEXPAND, 5 );
+
+
+	bSizer299->Add( bSizer300, 0, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer301;
+	bSizer301 = new wxBoxSizer( wxHORIZONTAL );
+
+
+	bSizer301->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_button95 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer301->Add( m_button95, 0, wxALL, 5 );
+
+	m_button96 = new wxButton( this, wxID_ANY, wxT("Create"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer301->Add( m_button96, 0, wxALL, 5 );
+
+
+	bSizer299->Add( bSizer301, 0, wxEXPAND, 5 );
+
+
+	this->SetSizer( bSizer299 );
+	this->Layout();
+
+	this->Centre( wxBOTH );
+
+	// Connect Events
+	m_button95->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewMeshAnimation_Dialog::OnCancelButtonClicked ), NULL, this );
+	m_button96->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewMeshAnimation_Dialog::OnCreateButtonClicked ), NULL, this );
+}
+
+NewMeshAnimation_Dialog::~NewMeshAnimation_Dialog()
+{
+	// Disconnect Events
+	m_button95->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewMeshAnimation_Dialog::OnCancelButtonClicked ), NULL, this );
+	m_button96->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( NewMeshAnimation_Dialog::OnCreateButtonClicked ), NULL, this );
+
+}
+
+SetMeshAnimationID_Dialog::SetMeshAnimationID_Dialog( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
+{
+	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+
+	wxBoxSizer* bSizer299;
+	bSizer299 = new wxBoxSizer( wxVERTICAL );
+
+	wxBoxSizer* bSizer300;
+	bSizer300 = new wxBoxSizer( wxHORIZONTAL );
+
+	m_staticText137 = new wxStaticText( this, wxID_ANY, wxT("Animation ID"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText137->Wrap( -1 );
+	bSizer300->Add( m_staticText137, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+
+	m_animationID_textCtrl = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer300->Add( m_animationID_textCtrl, 1, wxALL|wxEXPAND, 5 );
+
+
+	bSizer299->Add( bSizer300, 0, wxEXPAND, 5 );
+
+	wxBoxSizer* bSizer301;
+	bSizer301 = new wxBoxSizer( wxHORIZONTAL );
+
+
+	bSizer301->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_button95 = new wxButton( this, wxID_ANY, wxT("Cancel"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer301->Add( m_button95, 0, wxALL, 5 );
+
+	m_button96 = new wxButton( this, wxID_ANY, wxT("Set"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer301->Add( m_button96, 0, wxALL, 5 );
+
+
+	bSizer299->Add( bSizer301, 0, wxEXPAND, 5 );
+
+
+	this->SetSizer( bSizer299 );
+	this->Layout();
+
+	this->Centre( wxBOTH );
+
+	// Connect Events
+	m_button95->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshAnimationID_Dialog::OnCancelButtonClicked ), NULL, this );
+	m_button96->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshAnimationID_Dialog::OnCreateButtonClicked ), NULL, this );
+}
+
+SetMeshAnimationID_Dialog::~SetMeshAnimationID_Dialog()
+{
+	// Disconnect Events
+	m_button95->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshAnimationID_Dialog::OnCancelButtonClicked ), NULL, this );
+	m_button96->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( SetMeshAnimationID_Dialog::OnCreateButtonClicked ), NULL, this );
 
 }

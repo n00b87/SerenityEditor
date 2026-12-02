@@ -36,9 +36,10 @@
 #include <wx/scrolwin.h>
 #include <wx/aui/auibook.h>
 #include <wx/listbox.h>
-#include <wx/toolbar.h>
 #include <wx/textctrl.h>
+#include <wx/statline.h>
 #include <wx/statusbr.h>
+#include <wx/toolbar.h>
 #include <wx/menu.h>
 #include <wx/frame.h>
 #include <wx/srchctrl.h>
@@ -46,7 +47,6 @@
 #include <wx/filepicker.h>
 #include <wx/checklst.h>
 #include <wx/radiobut.h>
-#include <wx/statline.h>
 #include <wx/simplebook.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -486,25 +486,11 @@ class Serenity3D_Frame : public wxFrame
 		wxPanel* m_panel291;
 		wxSplitterWindow* m_splitter61;
 		wxPanel* m_panel63;
+		wxAuiToolBar* m_meshTab_viewport_auiToolBar;
+		wxAuiToolBarItem* m_meshTab_viewport_0_tool;
+		wxAuiToolBarItem* m_meshTab_viewport_1_tool;
+		wxAuiToolBarItem* m_meshTab_viewport_2_tool;
 		wxPanel* m_mesh_animationPreview_panel;
-		wxToolBar* m_toolBar2;
-		wxToolBarToolBase* m_mesh_meshAnimation_play_tool;
-		wxToolBarToolBase* m_mesh_meshAnimation_stop_tool;
-		wxPanel* m_panel43;
-		wxPanel* m_panel46;
-		wxStaticText* m_staticText33;
-		wxButton* m_mesh_newAnimation_button;
-		wxButton* m_mesh_deleteAnimation_button;
-		wxListBox* m_mesh_meshAnimation_listBox;
-		wxPanel* m_panel451;
-		wxStaticText* m_staticText27;
-		wxTextCtrl* m_mesh_animationID_textCtrl;
-		wxStaticText* m_staticText271;
-		wxSpinCtrl* m_mesh_animationStartFrame_spinCtrl;
-		wxStaticText* m_staticText2711;
-		wxSpinCtrl* m_mesh_animationEndFrame_spinCtrl;
-		wxStaticText* m_staticText2712;
-		wxSpinCtrl* m_mesh_animationSpeed_spinCtrl;
 		wxPanel* m_panel41;
 		wxPanel* m_panel33;
 		wxStaticText* m_staticText321;
@@ -513,15 +499,29 @@ class Serenity3D_Frame : public wxFrame
 		wxTextCtrl* m_mesh_meshFile_textCtrl;
 		wxStaticText* m_staticText123;
 		wxComboBox* m_mesh_meshCollider_comboBox;
+		wxAuiNotebook* m_auinotebook31;
 		wxPanel* m_panel34;
-		wxStaticText* m_staticText323;
 		wxPanel* m_panel35;
+		wxBitmapButton* m_bpButton13;
+		wxBitmapButton* m_bpButton14;
 		wxScrolledWindow* m_setMaterial_scrolledWindow;
-		wxButton* m_button51;
-		wxButton* m_button52;
-		wxButton* m_button53;
-		wxButton* m_clear_button;
 		wxListBox* m_mesh_materialList_listBox;
+		wxPanel* m_panel65;
+		wxBitmapButton* m_bpButton8;
+		wxBitmapButton* m_bpButton9;
+		wxBitmapButton* m_bpButton10;
+		wxBitmapButton* m_bpButton11;
+		wxBitmapButton* m_bpButton12;
+		wxStaticLine* m_staticline2;
+		wxStaticText* m_staticText134;
+		wxComboBox* m_meshAnimation_comboBox;
+		wxStaticLine* m_staticline3;
+		wxStaticText* m_staticText135;
+		wxSpinCtrl* m_mesh_animationStartFrame_spinCtrl;
+		wxStaticText* m_staticText136;
+		wxSpinCtrl* m_mesh_animationEndFrame_spinCtrl;
+		wxStaticText* m_staticText137;
+		wxSpinCtrl* m_mesh_animationSpeed_spinCtrl;
 		wxPanel* m_materialDB_panel;
 		wxSplitterWindow* m_splitter4;
 		wxPanel* m_panel37;
@@ -689,22 +689,24 @@ class Serenity3D_Frame : public wxFrame
 		virtual void On_Mesh_Save_ButtonClick( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_Remove_ButtonClick( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_MeshList_Select( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnMeshViewport_0( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnMeshViewport_1( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnMeshViewport_2( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnAnimationPreviewSize( wxSizeEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_previewPlay( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_previewStop( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_MeshID( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_MeshCollider_Select( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnMeshPropertiesNotebookChanged( wxAuiNotebookEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_SetMaterial( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_Material_Clear( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_NewAnimation( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_DeleteAnimation( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_AnimationList_Select( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_Animation_AnimationID( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_SetAnimationName( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_previewPlay( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_previewStop( wxCommandEvent& event ) { event.Skip(); }
+		virtual void On_Mesh_ActiveAnimation_ComboBox( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_Animation_StartFrame( wxSpinEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_Animation_EndFrame( wxSpinEvent& event ) { event.Skip(); }
 		virtual void On_Mesh_Animation_Speed( wxSpinEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_MeshID( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_MeshCollider_Select( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_AddMaterial( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_RemoveMaterial( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_SetMaterial( wxCommandEvent& event ) { event.Skip(); }
-		virtual void On_Mesh_Material_Clear( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Material_NewMaterial_ButtonClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Material_LoadMaterial_ButtonClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void On_Material_SaveMaterial_ButtonClicked( wxCommandEvent& event ) { event.Skip(); }
@@ -783,7 +785,7 @@ class Serenity3D_Frame : public wxFrame
 
 		void m_splitter61OnIdle( wxIdleEvent& )
 		{
-			m_splitter61->SetSashPosition( 1100 );
+			m_splitter61->SetSashPosition( 919 );
 			m_splitter61->Disconnect( wxEVT_IDLE, wxIdleEventHandler( Serenity3D_Frame::m_splitter61OnIdle ), NULL, this );
 		}
 
@@ -811,13 +813,13 @@ class SetMeshMaterialLevel_Dialog : public wxDialog
 	protected:
 		wxSearchCtrl* m_findMaterial_searchCtrl;
 		wxListBox* m_materialList_listBox;
-		wxButton* m_setMaterial_button;
 		wxButton* m_cancel_button;
+		wxButton* m_setMaterial_button;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSearch( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnSetMaterial( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnSetMaterial( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -866,14 +868,14 @@ class ExitEditorAlert_Dialog : public wxDialog
 
 	protected:
 		wxStaticText* m_alert_staticText;
+		wxButton* m_button57;
 		wxButton* m_button56;
 		wxButton* m_button95;
-		wxButton* m_button57;
 
 		// Virtual event handlers, override them in your derived class
+		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnSave( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDiscard( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -897,16 +899,16 @@ class AddTexture_Dialog : public wxDialog
 		wxButton* m_button20;
 		wxButton* m_button23;
 		wxButton* m_button24;
-		wxButton* m_button21;
 		wxButton* m_button22;
+		wxButton* m_button21;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSelectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDeselectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnShowDuplicates( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnHideDuplicates( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -927,13 +929,13 @@ class SetMaterialTextureLevel_Dialog : public wxDialog
 	protected:
 		wxSearchCtrl* m_findTexture_searchCtrl;
 		wxListBox* m_textureList_listBox;
-		wxButton* m_setTexture_button;
 		wxButton* m_cancel_button;
+		wxButton* m_setTexture_button;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSearch( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnSetTexture( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnSetTexture( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -954,17 +956,17 @@ class SetMaterialPreviewMesh_Dialog : public wxDialog
 	protected:
 		wxSearchCtrl* m_findMesh_searchCtrl;
 		wxListBox* m_meshList_listBox;
+		wxButton* m_cancel_button;
 		wxButton* m_setMesh_button;
 		wxButton* m_cube_button;
 		wxButton* m_sphere_button;
-		wxButton* m_cancel_button;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSearch( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnSetMesh( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDefaultCube( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDefaultSphere( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -993,12 +995,12 @@ class MaterialPreviewSettings_Dialog : public wxDialog
 		wxStaticLine* m_staticline1;
 		wxStaticText* m_staticText52;
 		wxTextCtrl* m_lightRadius_textCtrl;
-		wxButton* m_apply_button;
 		wxButton* m_cancel_button;
+		wxButton* m_apply_button;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnApply( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnApply( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1022,16 +1024,16 @@ class AddMaterial_Dialog : public wxDialog
 		wxButton* m_button20;
 		wxButton* m_button23;
 		wxButton* m_button24;
-		wxButton* m_button21;
 		wxButton* m_button22;
+		wxButton* m_button21;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSelectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDeselectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnShowDuplicates( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnHideDuplicates( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1055,16 +1057,16 @@ class AddMesh_Dialog : public wxDialog
 		wxButton* m_button20;
 		wxButton* m_button23;
 		wxButton* m_button24;
-		wxButton* m_button21;
 		wxButton* m_button22;
+		wxButton* m_button21;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnSelectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnDeselectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnShowDuplicates( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnHideDuplicates( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnLoad( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1087,8 +1089,8 @@ class AddArchiveSource_Dialog : public wxDialog
 		wxListBox* m_listBox12;
 		wxStaticText* m_staticText50;
 		wxTextCtrl* m_textCtrl19;
-		wxButton* m_button72;
 		wxButton* m_button73;
+		wxButton* m_button72;
 
 	public:
 
@@ -1110,12 +1112,12 @@ class CreateStageGroup_Dialog : public wxDialog
 		wxComboBox* m_stage_comboBox;
 		wxStaticText* m_staticText48;
 		wxTextCtrl* m_groupName_textCtrl;
-		wxButton* m_button54;
 		wxButton* m_button55;
+		wxButton* m_button54;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnCreate( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnCreate( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1136,12 +1138,12 @@ class DeleteGroupAlert_Dialog : public wxDialog
 	protected:
 		wxStaticText* m_deleteGroupName_staticText;
 		wxStaticText* m_staticText50;
-		wxButton* m_button56;
 		wxButton* m_button57;
+		wxButton* m_button56;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1172,8 +1174,8 @@ class EditStageGroup_Dialog : public wxDialog
 		wxCheckListBox* m_groupList_checkList;
 		wxButton* m_button60;
 		wxButton* m_button61;
-		wxButton* m_button64;
 		wxButton* m_button65;
+		wxButton* m_button64;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnStageSelectAll( wxCommandEvent& event ) { event.Skip(); }
@@ -1182,8 +1184,8 @@ class EditStageGroup_Dialog : public wxDialog
 		virtual void OnRemove( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnGroupSelectAll( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnGroupDeselectAll( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnApply( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnApply( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1204,12 +1206,12 @@ class NewStage_Dialog : public wxDialog
 	protected:
 		wxStaticText* m_staticText55;
 		wxTextCtrl* m_stageID_textCtrl;
-		wxButton* m_button67;
 		wxButton* m_button68;
+		wxButton* m_button67;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnCreate( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnCreate( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1230,12 +1232,12 @@ class DeleteStageAlert_Dialog : public wxDialog
 	protected:
 		wxStaticText* m_deleteGroupName_staticText;
 		wxStaticText* m_alert_staticText;
-		wxButton* m_button56;
 		wxButton* m_button57;
+		wxButton* m_button56;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1256,12 +1258,12 @@ class DeleteActorAlert_Dialog : public wxDialog
 	protected:
 		wxStaticText* m_deleteGroupName_staticText;
 		wxStaticText* m_alert_staticText;
-		wxButton* m_button56;
 		wxButton* m_button57;
+		wxButton* m_button56;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnCancel( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnDelete( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
@@ -1688,6 +1690,58 @@ class FXVariable_Dialog : public wxDialog
 		FXVariable_Dialog( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 573,225 ), long style = wxDEFAULT_DIALOG_STYLE );
 
 		~FXVariable_Dialog();
+
+};
+
+///////////////////////////////////////////////////////////////////////////////
+/// Class NewMeshAnimation_Dialog
+///////////////////////////////////////////////////////////////////////////////
+class NewMeshAnimation_Dialog : public wxDialog
+{
+	private:
+
+	protected:
+		wxStaticText* m_staticText137;
+		wxTextCtrl* m_animationID_textCtrl;
+		wxButton* m_button95;
+		wxButton* m_button96;
+
+		// Virtual event handlers, override them in your derived class
+		virtual void OnCancelButtonClicked( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnCreateButtonClicked( wxCommandEvent& event ) { event.Skip(); }
+
+
+	public:
+
+		NewMeshAnimation_Dialog( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("New Animation"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 380,125 ), long style = wxDEFAULT_DIALOG_STYLE );
+
+		~NewMeshAnimation_Dialog();
+
+};
+
+///////////////////////////////////////////////////////////////////////////////
+/// Class SetMeshAnimationID_Dialog
+///////////////////////////////////////////////////////////////////////////////
+class SetMeshAnimationID_Dialog : public wxDialog
+{
+	private:
+
+	protected:
+		wxStaticText* m_staticText137;
+		wxTextCtrl* m_animationID_textCtrl;
+		wxButton* m_button95;
+		wxButton* m_button96;
+
+		// Virtual event handlers, override them in your derived class
+		virtual void OnCancelButtonClicked( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnCreateButtonClicked( wxCommandEvent& event ) { event.Skip(); }
+
+
+	public:
+
+		SetMeshAnimationID_Dialog( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("Set Animation ID"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 380,125 ), long style = wxDEFAULT_DIALOG_STYLE );
+
+		~SetMeshAnimationID_Dialog();
 
 };
 

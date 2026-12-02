@@ -50,6 +50,8 @@ public:
 
   void re_init();
 
+  void setAspectRatio(irr::f32 aspect);
+
 
   // locally translate the camera
   void translate(float x, float y, float z);

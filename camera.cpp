@@ -121,6 +121,12 @@ void translateNodeW(ISceneNode *node, vector3df vel)
     x=y=z=0;
   }
 
+  void Camera::setAspectRatio(irr::f32 aspect)
+  {
+      camera->setAspectRatio(aspect);
+  }
+
+
   // locally translate the camera
   void Camera::translate(float x, float y, float z)
   {

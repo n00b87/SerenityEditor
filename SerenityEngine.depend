@@ -1,8 +1,8 @@
 # depslib dependency file v1.0
-1794956272 source:/home/n00b/Projects/SerenityEngine/Serenity3D_Editor.cpp
+1796182370 source:/home/n00b/Projects/SerenityEngine/Serenity3D_Editor.cpp
 	"Serenity3D_Editor.h"
 
-1794956272 /home/n00b/Projects/SerenityEngine/Serenity3D_Editor.h
+1796182370 /home/n00b/Projects/SerenityEngine/Serenity3D_Editor.h
 	<wx/artprov.h>
 	<wx/xrc/xmlres.h>
 	<wx/string.h>
@@ -32,9 +32,10 @@
 	<wx/scrolwin.h>
 	<wx/aui/auibook.h>
 	<wx/listbox.h>
-	<wx/toolbar.h>
 	<wx/textctrl.h>
+	<wx/statline.h>
 	<wx/statusbr.h>
+	<wx/toolbar.h>
 	<wx/menu.h>
 	<wx/frame.h>
 	<wx/srchctrl.h>
@@ -42,7 +43,6 @@
 	<wx/filepicker.h>
 	<wx/checklst.h>
 	<wx/radiobut.h>
-	<wx/statline.h>
 	<wx/simplebook.h>
 
 1648163323 /usr/include/wx-3.0/wx/artprov.h
@@ -1434,7 +1434,7 @@
 	"wx/icon.h"
 	"wx/aui/auibook.h"
 
-1794956272 source:/home/n00b/Projects/SerenityEngine/SerenityEditorSerenity3D_Frame.cpp
+1796187579 source:/home/n00b/Projects/SerenityEngine/SerenityEditorSerenity3D_Frame.cpp
 	<wx/stdpaths.h>
 	<wx/propgrid/manager.h>
 	<wx/propgrid/propgridpagestate.h>
@@ -1475,9 +1475,11 @@
 	"SerenityEditor_ExitEditorAlert_Dialog.h"
 	"SerenityEditor_SetCamera_Dialog.h"
 	"SerenityEditor_FXVariable_Dialog.h"
+	"SerenityEditor_SetMeshAnimationID_Dialog.h"
+	"SerenityEditor_NewMeshAnimation_Dialog.h"
 	"rc_fx_materials.h"
 
-1794956272 /home/n00b/Projects/SerenityEngine/SerenityEditorSerenity3D_Frame.h
+1796185833 /home/n00b/Projects/SerenityEngine/SerenityEditorSerenity3D_Frame.h
 	<vector>
 	<stack>
 	<wx/propgrid/propgrid.h>
@@ -2219,7 +2221,7 @@
 
 1758111459 /usr/include/x86_64-linux-gnu/bits/types/struct_statx.h
 
-1794956272 source:/home/n00b/Projects/SerenityEngine/wxIrrlicht.cpp
+1796170237 source:/home/n00b/Projects/SerenityEngine/wxIrrlicht.cpp
 	<wx/wx.h>
 	<wx/stdpaths.h>
 	<wx/filename.h>
@@ -9740,7 +9742,7 @@
 
 1765945870 /usr/include/wx-3.2/wx/unix/stdpaths.h
 
-1794956634 source:/home/n00b/Projects/SerenityEngine/engine_base.cpp
+1796188110 source:/home/n00b/Projects/SerenityEngine/engine_base.cpp
 	<wx/wx.h>
 	<wx/filename.h>
 	<wx/dir.h>
@@ -9754,7 +9756,7 @@
 
 1758412761 /home/n00b/Projects/SerenityEngine/rc_defines.h
 
-1750918341 /home/n00b/Projects/SerenityEngine/camera.h
+1796147709 /home/n00b/Projects/SerenityEngine/camera.h
 	<irrlicht.h>
 	<iostream>
 
@@ -9797,7 +9799,7 @@
 
 1791211362 /usr/include/freetype2/freetype/fterrdef.h
 
-1750918341 source:/home/n00b/Projects/SerenityEngine/camera.cpp
+1796147759 source:/home/n00b/Projects/SerenityEngine/camera.cpp
 	<irrlicht.h>
 	<iostream>
 	"camera.h"
@@ -10200,4 +10202,18 @@
 
 1769256592 /usr/include/harfbuzz/hb-script-list.h
 	"hb-common.h"
+
+1796142811 source:/home/n00b/Projects/SerenityEngine/SerenityEditor_NewMeshAnimation_Dialog.cpp
+	<wx/wx.h>
+	"SerenityEditor_NewMeshAnimation_Dialog.h"
+
+1796142790 /home/n00b/Projects/SerenityEngine/SerenityEditor_NewMeshAnimation_Dialog.h
+	"Serenity3D_Editor.h"
+
+1796142772 source:/home/n00b/Projects/SerenityEngine/SerenityEditor_SetMeshAnimationID_Dialog.cpp
+	<wx/wx.h>
+	"SerenityEditor_SetMeshAnimationID_Dialog.h"
+
+1796142753 /home/n00b/Projects/SerenityEngine/SerenityEditor_SetMeshAnimationID_Dialog.h
+	"Serenity3D_Editor.h"
 

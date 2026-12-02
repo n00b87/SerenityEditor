@@ -84,6 +84,8 @@
 		<Unit filename="SerenityEditor_NewCubeActor_Dialog.h" />
 		<Unit filename="SerenityEditor_NewLightActor_Dialog.cpp" />
 		<Unit filename="SerenityEditor_NewLightActor_Dialog.h" />
+		<Unit filename="SerenityEditor_NewMeshAnimation_Dialog.cpp" />
+		<Unit filename="SerenityEditor_NewMeshAnimation_Dialog.h" />
 		<Unit filename="SerenityEditor_NewOctreeActor_Dialog.cpp" />
 		<Unit filename="SerenityEditor_NewOctreeActor_Dialog.h" />
 		<Unit filename="SerenityEditor_NewParticleActor_Dialog.cpp" />
@@ -104,6 +106,8 @@
 		<Unit filename="SerenityEditor_SetMaterialPreviewMesh_Dialog.h" />
 		<Unit filename="SerenityEditor_SetMaterialTextureLevel_Dialog.cpp" />
 		<Unit filename="SerenityEditor_SetMaterialTextureLevel_Dialog.h" />
+		<Unit filename="SerenityEditor_SetMeshAnimationID_Dialog.cpp" />
+		<Unit filename="SerenityEditor_SetMeshAnimationID_Dialog.h" />
 		<Unit filename="SerenityEditor_SetMeshMaterialLevel_Dialog.cpp" />
 		<Unit filename="SerenityEditor_SetMeshMaterialLevel_Dialog.h" />
 		<Unit filename="SerenityEngineApp.cpp" />

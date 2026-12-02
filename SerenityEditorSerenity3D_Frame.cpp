@@ -38,6 +38,8 @@
 #include "SerenityEditor_ExitEditorAlert_Dialog.h"
 #include "SerenityEditor_SetCamera_Dialog.h"
 #include "SerenityEditor_FXVariable_Dialog.h"
+#include "SerenityEditor_SetMeshAnimationID_Dialog.h"
+#include "SerenityEditor_NewMeshAnimation_Dialog.h"
 #include "rc_fx_materials.h"
 
 SerenityEditorSerenity3D_Frame::SerenityEditorSerenity3D_Frame( wxWindow* parent )
@@ -90,6 +92,12 @@ Serenity3D_Frame( parent )
 	setControlContext(NULL);
 	createIrrlichtAnimationWindow();
 	animation_window->control_id = RC_IRR_WINDOW_ANIMATION;
+
+	//m_meshTab_viewport_auiToolBar
+	mesh_viewport_tools.push_back(m_meshTab_viewport_0_tool);
+	mesh_viewport_tools.push_back(m_meshTab_viewport_1_tool);
+	mesh_viewport_tools.push_back(m_meshTab_viewport_2_tool);
+	m_meshTab_viewport_0_tool->SetState(wxAUI_BUTTON_STATE_CHECKED);
 
 
 	setControlContext(NULL);
@@ -1126,6 +1134,8 @@ void SerenityEditorSerenity3D_Frame::createIrrlichtAnimationWindow()
 		animation_window->camera[0].camera.setRotation(0, 0, 0);
 
 		animation_window->SetViews(RC_CAMERA_VIEW_PERSPECTIVE);
+
+		animation_window->camera[0].camera.setAspectRatio( (irr::f32)animation_window->GetClientSize().GetWidth() / (irr::f32)animation_window->GetClientSize().GetHeight());
 
 		meshTab_preview_obj.node = NULL;
 		meshTab_preview_obj.project_mesh_index = -1;
@@ -8429,11 +8439,11 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 
 	m_mesh_mesh_listBox->Clear();
 	m_mesh_materialList_listBox->Clear();
-	m_mesh_meshAnimation_listBox->Clear();
+	m_meshAnimation_comboBox->Clear();
 
 	m_mesh_meshID_textCtrl->Clear();
 	m_mesh_meshFile_textCtrl->Clear();
-	m_mesh_animationID_textCtrl->Clear();
+	//m_mesh_animationID_textCtrl->Clear();
 	m_mesh_animationStartFrame_spinCtrl->SetValue(0);
 	m_mesh_animationEndFrame_spinCtrl->SetValue(0);
 	m_mesh_animationSpeed_spinCtrl->SetValue(0);
@@ -9020,14 +9030,158 @@ void SerenityEditorSerenity3D_Frame::OnStageViewComboClose( wxCommandEvent& even
 
 
 //---------------Mesh Tab------------------------
+void SerenityEditorSerenity3D_Frame::OnMeshPropertiesNotebookChanged( wxAuiNotebookEvent& event )
+{
+
+}
+
+
+void SerenityEditorSerenity3D_Frame::updateMeshViewport()
+{
+    int n = meshTab_selected_mesh_project_index;
+
+    if(n < 0 || n >= project.meshes.size())
+        return;
+
+    if(animation_window)
+	{
+        irr::f32 mesh_w = (irr::f32)project.meshes[n].mesh->getBoundingBox().getExtent().X;
+        irr::f32 mesh_h = (irr::f32)project.meshes[n].mesh->getBoundingBox().getExtent().Y;
+        irr::f32 mesh_d = (irr::f32)project.meshes[n].mesh->getBoundingBox().getExtent().Z;
+
+        irr::f32 mx = (irr::f32)project.meshes[n].mesh->getBoundingBox().getCenter().X;
+        irr::f32 my = (irr::f32)project.meshes[n].mesh->getBoundingBox().getCenter().Y;
+        irr::f32 mz = (irr::f32)project.meshes[n].mesh->getBoundingBox().getCenter().Z;
+
+        irr::f32 s_dist = mesh_w;
+        s_dist = ( mesh_h > s_dist ? mesh_h : s_dist );
+        s_dist = ( mesh_d > s_dist ? mesh_d : s_dist );
+
+        //s_dist *= 1.25;
+
+		switch(current_mesh_viewport)
+		{
+		    case 0:
+            {
+                animation_window->camera[0].camera.setPosition(0, 0, -s_dist);
+                animation_window->camera[0].camera.setRotation(0, 0, 0);
+            }
+            break;
+
+            case 1:
+            {
+                animation_window->camera[0].camera.setPosition(0, s_dist, -s_dist);
+                animation_window->camera[0].camera.setRotation(0, 0, 0);
+
+                irr::f32 cam_angle = animation_window->camera[0].camera.ry;
+                irr::core::vector3df base_pos(animation_window->camera[0].camera.x, animation_window->camera[0].camera.y, animation_window->camera[0].camera.z);
+                base_pos.rotateXZBy(cam_angle, irr::core::vector3df(0, animation_window->camera[0].camera.y, 0));
+
+                irr::core::vector3df obj_pos(0,0,0);
+                if(animation_window->test_material_object)
+                    obj_pos = animation_window->test_material_object->getBoundingBox().getCenter();
+
+                irr::f32 heading = animation_window->getHeading(irr::core::vector2df(base_pos.Z, base_pos.Y), irr::core::vector2df(obj_pos.Z, obj_pos.Y));
+
+                //std::cout << "Heading Info: ca=" << cam_angle << ",  bp=(" << base_pos.X << ", " << base_pos.Y << ", " << base_pos.Z << ")  op=(" << obj_pos.X << ", " << obj_pos.Y << ", " << obj_pos.Z << ")  heading=" << heading << std::endl;
+
+                animation_window->camera[0].camera.setRotation(-heading, animation_window->camera[0].camera.ry, animation_window->camera[0].camera.rz);
+            }
+            break;
+
+            case 2:
+            {
+                animation_window->camera[0].camera.setPosition(0, s_dist, 0);
+                animation_window->camera[0].camera.setRotation(0, 0, 0);
+
+                animation_window->camera[0].camera.setRotation(90, animation_window->camera[0].camera.ry, animation_window->camera[0].camera.rz);
+            }
+            break;
+		}
+	}
+}
+
+void SerenityEditorSerenity3D_Frame::OnMeshViewport_0( wxCommandEvent& event )
+{
+    current_mesh_viewport = 0;
+
+    updateMeshViewport();
+}
+
+void SerenityEditorSerenity3D_Frame::OnMeshViewport_1( wxCommandEvent& event )
+{
+    current_mesh_viewport = 1;
+
+    updateMeshViewport();
+}
+
+void SerenityEditorSerenity3D_Frame::OnMeshViewport_2( wxCommandEvent& event )
+{
+    current_mesh_viewport = 2;
+
+    updateMeshViewport();
+}
+
+
+void SerenityEditorSerenity3D_Frame::On_Mesh_ActiveAnimation_ComboBox( wxCommandEvent& event )
+{
+	if(meshTab_selected_mesh_project_index < 0 || meshTab_selected_mesh_project_index >= project.meshes.size())
+	{
+		if(project.project_initialized)
+			wxMessageBox(_("ERROR: Could not find mesh id"));
+		return;
+	}
+
+	wxString id_name = event.GetString();
+
+	int n = meshTab_selected_mesh_project_index;
+
+	meshTab_active_animation_index = -1;
+
+	for(int i = 0; i < project.meshes[n].animation.size(); i++)
+	{
+		if(project.meshes[n].animation[i].id_name.compare(id_name.ToStdString())==0)
+		{
+			meshTab_active_animation_index = i;
+			break;
+		}
+	}
+
+	int an_index = meshTab_active_animation_index;
+
+	if(an_index < 0)
+		return;
+
+	if(project.meshes[n].isMD2 && (meshTab_active_animation_index < irr::scene::EMAT_COUNT))
+	{
+		//m_mesh_animationID_textCtrl->SetValue( wxString::FromUTF8(project.meshes[n].animation[an_index].id_name.c_str()));
+		m_mesh_animationStartFrame_spinCtrl->SetValue(-1);
+		m_mesh_animationEndFrame_spinCtrl->SetValue(-1);
+		m_mesh_animationSpeed_spinCtrl->SetValue(-1);
+	}
+	else
+	{
+		//m_mesh_animationID_textCtrl->SetValue( wxString::FromUTF8(project.meshes[n].animation[an_index].id_name.c_str()));
+		m_mesh_animationStartFrame_spinCtrl->SetValue( project.meshes[n].animation[an_index].start_frame);
+		m_mesh_animationEndFrame_spinCtrl->SetValue( project.meshes[n].animation[an_index].end_frame);
+		m_mesh_animationSpeed_spinCtrl->SetValue( project.meshes[n].animation[an_index].speed);
+	}
+
+	meshTab_preview_obj.animation_change = true;
+	updatePreviewMesh();
+
+	event.Skip();
+}
+
 
 void SerenityEditorSerenity3D_Frame::On_Mesh_AnimationList_Select( wxCommandEvent& event )
 {
+	/*
 	if(meshTab_selected_mesh_project_index >= 0 && meshTab_selected_mesh_project_index < project.meshes.size())
 	{
 		int n = meshTab_selected_mesh_project_index;
 
-		//Make Sure animation ID is valid on current texture
+		//Make Sure animation ID is valid on current animation
 		if(meshTab_active_animation_index >= 0 && meshTab_active_animation_index < project.meshes[n].animation.size())
 		{
 			if(!isValidID(wxString::FromUTF8(project.meshes[n].animation[meshTab_active_animation_index].id_name), RC_ID_ANIMATION, n))
@@ -9094,10 +9248,10 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_AnimationList_Select( wxCommandEven
 	meshTab_preview_obj.animation_change = true;
 	updatePreviewMesh();
 
-	event.Skip();
+	event.Skip();*/
 }
 
-void SerenityEditorSerenity3D_Frame::On_Mesh_Animation_AnimationID( wxCommandEvent& event )
+void SerenityEditorSerenity3D_Frame::On_Mesh_SetAnimationName( wxCommandEvent& event )
 {
 	if(meshTab_selected_mesh_project_index < 0 || meshTab_selected_mesh_project_index >= project.meshes.size())
 	{
@@ -9108,6 +9262,7 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_Animation_AnimationID( wxCommandEve
 
 	int n = meshTab_selected_mesh_project_index;
 
+
 	if(meshTab_active_animation_index < 0 || meshTab_active_animation_index >= project.meshes[n].animation.size())
 	{
 		//wxMessageBox(_("ERROR: Could not find animation id"));
@@ -9117,14 +9272,32 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_Animation_AnimationID( wxCommandEve
 	if(project.meshes[n].isMD2 && (meshTab_active_animation_index < irr::scene::EMAT_COUNT))
 		return;
 
-	wxString id_name = wxString::FromUTF8(project.meshes[n].animation[meshTab_active_animation_index].id_name);
+    SerenityEditor_SetMeshAnimationID_Dialog* dialog = new SerenityEditor_SetMeshAnimationID_Dialog(this);
+    dialog->SetCurrentID(wxString::FromUTF8(project.meshes[n].animation[meshTab_active_animation_index].id_name));
 
-	for(int i = 0; i < m_mesh_meshAnimation_listBox->GetCount(); i++)
+	preDialog();
+	dialog->ShowModal();
+	postDialog();
+
+	if(!dialog->create_flag)
+        return;
+
+	wxString id_name = wxString::FromUTF8(project.meshes[n].animation[meshTab_active_animation_index].id_name);
+	wxString new_id_name = dialog->animation_id;
+
+	if(!isValidID(new_id_name, RC_ID_ANIMATION, n))
+    {
+        wxMessageBox(_("Error: Invalid ID Name"));
+        return;
+    }
+
+	for(int i = 0; i < m_meshAnimation_comboBox->GetCount(); i++)
 	{
-		if(m_mesh_meshAnimation_listBox->GetString(i).compare(id_name)==0)
+		if(m_meshAnimation_comboBox->GetString(i).compare(id_name)==0)
 		{
-			m_mesh_meshAnimation_listBox->SetString(i, event.GetString());
-			project.meshes[n].animation[meshTab_active_animation_index].id_name = event.GetString().ToStdString();
+			//m_mesh_meshAnimation_listBox->SetString(i, event.GetString());
+			m_meshAnimation_comboBox->SetString(i, new_id_name);
+			project.meshes[n].animation[meshTab_active_animation_index].id_name = new_id_name; //event.GetString().ToStdString();
 			break;
 		}
 	}
@@ -9288,29 +9461,26 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_MeshList_Select( wxCommandEvent& ev
 			m_mesh_materialList_listBox->AppendAndEnsureVisible( _("Material ") + wxString::Format(_("%d"), i) + _(":"));
 	}
 
-	m_mesh_meshAnimation_listBox->Clear();
+	m_meshAnimation_comboBox->Clear();
 
 	for(int i = 0; i < project.meshes[n].animation.size(); i++)
 	{
 		if(project.meshes[n].animation[i].id_name.compare("")==0)
 			continue;
 
-		m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(wxString::FromUTF8(project.meshes[n].animation[i].id_name));
+		//m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(wxString::FromUTF8(project.meshes[n].animation[i].id_name));
+		m_meshAnimation_comboBox->Append(wxString::FromUTF8(project.meshes[n].animation[i].id_name));
 	}
 
-	m_mesh_animationID_textCtrl->SetValue(_(""));
+	//m_mesh_animationID_textCtrl->SetValue(_(""));
 	m_mesh_animationStartFrame_spinCtrl->SetValue(0);
 	m_mesh_animationEndFrame_spinCtrl->SetValue(0);
 	m_mesh_animationSpeed_spinCtrl->SetValue(0);
 
-	if(animation_window)
-	{
-		animation_window->camera[0].camera.setPosition(0, 0, -100);
-		animation_window->camera[0].camera.setRotation(0, 0, 0);
-	}
-
 	meshTab_preview_obj.animation_change = true;
 	updatePreviewMesh();
+
+	updateMeshViewport();
 }
 
 void SerenityEditorSerenity3D_Frame::On_Mesh_Create_ButtonClick( wxCommandEvent& event )
@@ -9443,6 +9613,9 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_Create_ButtonClick( wxCommandEvent&
 		wxMessageBox(_("Error: Could not create mesh geometry"));
 		return;
 	}
+
+	p_mesh.material_index.clear();
+	p_mesh.material_index.push_back(-1);
 
 	project.meshes.push_back(p_mesh);
 
@@ -9641,12 +9814,12 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_Remove_ButtonClick( wxCommandEvent&
 	fname.AppendDir(_("data"));
 
 	fname.SetFullName(wxString::FromUTF8(project.meshes[n].id_name) + _(".snmd"));
-	if(fname.Exists())
-		wxRemoveFile(fname.GetAbsolutePath());
+	//if(fname.Exists())
+		//wxRemoveFile(fname.GetAbsolutePath());
 
 	fname.SetFullName(wxString::FromUTF8(project.meshes[n].id_name) + _(".sna"));
-	if(fname.Exists())
-		wxRemoveFile(fname.GetAbsolutePath());
+	//if(fname.Exists())
+		//wxRemoveFile(fname.GetAbsolutePath());
 
 	project.meshes[n].id_name = "";
 	project.meshes[n].file = "";
@@ -9895,14 +10068,73 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_NewAnimation( wxCommandEvent& event
 
 	int n = meshTab_selected_mesh_project_index;
 
+	SerenityEditor_NewMeshAnimation_Dialog* dialog = new SerenityEditor_NewMeshAnimation_Dialog(this);
+
+	preDialog();
+	dialog->ShowModal();
+	postDialog();
+
+	if(!dialog->create_flag)
+        return;
+
+	wxString animation_id = dialog->animation_id.Trim();
+
+	if(!isValidID(animation_id, RC_ID_ANIMATION, n))
+    {
+        wxMessageBox(_("Error: Invalid ID"));
+        wxMessageBox(_("Creating generic ID"));
+
+        animation_id = project.genMeshAnimationID(n);
+    }
+
 	rc_animation animation_obj;
-	animation_obj.id_name = project.genMeshAnimationID(n).ToStdString();
+	animation_obj.id_name = animation_id.ToStdString();
 	animation_obj.start_frame = 0;
 	animation_obj.end_frame = 0;
 	animation_obj.speed = 0;
 
 	project.meshes[n].animation.push_back(animation_obj);
-	m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(animation_obj.id_name);
+	m_meshAnimation_comboBox->Append(animation_id);
+	m_meshAnimation_comboBox->SetSelection(m_meshAnimation_comboBox-> wxComboBox::GetCount()-1);
+	//m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(animation_obj.id_name);
+
+
+
+
+
+	meshTab_active_animation_index = -1;
+
+	for(int i = 0; i < project.meshes[n].animation.size(); i++)
+	{
+		if(project.meshes[n].animation[i].id_name.compare(animation_id.ToStdString())==0)
+		{
+			meshTab_active_animation_index = i;
+			break;
+		}
+	}
+
+	int an_index = meshTab_active_animation_index;
+
+	if(an_index < 0)
+		return;
+
+	if(project.meshes[n].isMD2 && (meshTab_active_animation_index < irr::scene::EMAT_COUNT))
+	{
+		//m_mesh_animationID_textCtrl->SetValue( wxString::FromUTF8(project.meshes[n].animation[an_index].id_name.c_str()));
+		m_mesh_animationStartFrame_spinCtrl->SetValue(-1);
+		m_mesh_animationEndFrame_spinCtrl->SetValue(-1);
+		m_mesh_animationSpeed_spinCtrl->SetValue(-1);
+	}
+	else
+	{
+		//m_mesh_animationID_textCtrl->SetValue( wxString::FromUTF8(project.meshes[n].animation[an_index].id_name.c_str()));
+		m_mesh_animationStartFrame_spinCtrl->SetValue( project.meshes[n].animation[an_index].start_frame);
+		m_mesh_animationEndFrame_spinCtrl->SetValue( project.meshes[n].animation[an_index].end_frame);
+		m_mesh_animationSpeed_spinCtrl->SetValue( project.meshes[n].animation[an_index].speed);
+	}
+
+	meshTab_preview_obj.animation_change = true;
+	updatePreviewMesh();
 }
 
 void SerenityEditorSerenity3D_Frame::On_Mesh_DeleteAnimation( wxCommandEvent& event )
@@ -9913,33 +10145,35 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_DeleteAnimation( wxCommandEvent& ev
 	int n = meshTab_selected_mesh_project_index;
 
 	int ani_index = meshTab_active_animation_index;
-	int list_item = m_mesh_meshAnimation_listBox->GetSelection();
+	int list_item = m_meshAnimation_comboBox->GetSelection();
 
 	if(ani_index < 0 || ani_index >= project.meshes[n].animation.size())
 		return;
 
 	project.meshes[n].animation[ani_index].id_name = "";
 
-	m_mesh_meshAnimation_listBox->Clear();
+	m_meshAnimation_comboBox->Clear();
 
 	for(int i = 0; i < project.meshes[n].animation.size(); i++)
 	{
 		if(project.meshes[n].animation[i].id_name.compare("") != 0)
 		{
-			m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(project.meshes[n].animation[i].id_name);
+		    m_meshAnimation_comboBox->Append(project.meshes[n].animation[i].id_name);
+			//m_mesh_meshAnimation_listBox->AppendAndEnsureVisible(project.meshes[n].animation[i].id_name);
 		}
 	}
 
-	if(list_item >= m_mesh_meshAnimation_listBox->GetCount())
+	if(list_item >= m_meshAnimation_comboBox->GetCount())
 	{
-		list_item = m_mesh_meshAnimation_listBox->GetCount()-1;
+		list_item = m_meshAnimation_comboBox->GetCount()-1;
 	}
 
 	meshTab_active_animation_index = -1;
 	if(list_item >= 0)
 	{
-		m_mesh_meshAnimation_listBox->SetSelection(list_item);
-		std::string id_name = m_mesh_meshAnimation_listBox->GetString(list_item).ToStdString();
+		//m_mesh_meshAnimation_listBox->SetSelection(list_item);Insert
+		m_meshAnimation_comboBox->SetSelection(list_item);
+		std::string id_name = m_meshAnimation_comboBox->GetString(list_item).ToStdString(); //m_mesh_meshAnimation_listBox->GetString(list_item).ToStdString();
 
 		for(int i = 0; i < project.meshes[n].animation.size(); i++)
 		{
