@@ -899,7 +899,15 @@ void wxIrrlicht::OnParentSize(wxSizeEvent& event)
 
     if (m_pCameraNode) {
         m_pCameraNode->setAspectRatio((float)w / (float)h);
+
+        //std::cout << "AR: " << w << ", " << h << std::endl;
 	}//if
+	else
+    {
+        m_pDevice->getSceneManager()->getActiveCamera()->setAspectRatio((float)w / (float)h);
+
+        //std::cout << std::endl << std::endl << " --> AR: " << w << ", " << h << std::endl << std::endl;
+    }
 
 	m_pDevice->setWindowSize(irr::core::dimension2d<irr::u32>((irr::u32)w,(irr::u32)h));
 	SetCameraViewParam();

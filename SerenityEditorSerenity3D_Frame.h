@@ -208,6 +208,11 @@ class SerenityEditorSerenity3D_Frame : public Serenity3D_Frame
 		int stage_tools_selection = 0;
 		int stage_render_mode = 1;
 
+		std::vector<wxAuiToolBarItem*> mesh_viewport_tools;
+		int current_mesh_viewport = 0;
+
+		void updateMeshViewport();
+
 		int tmp_scene_actor_index = -1;
 		bool tmp_copy_select = false; //NOTE: also used for group select but I just don't really care about changing the name
 
@@ -382,6 +387,12 @@ class SerenityEditorSerenity3D_Frame : public Serenity3D_Frame
 
 
 		//Mesh Tab
+		void OnMeshPropertiesNotebookChanged( wxAuiNotebookEvent& event );
+
+		void OnMeshViewport_0( wxCommandEvent& event );
+		void OnMeshViewport_1( wxCommandEvent& event );
+		void OnMeshViewport_2( wxCommandEvent& event );
+
 		void On_Mesh_MeshList_Select( wxCommandEvent& event );
 		void On_Mesh_Create_ButtonClick( wxCommandEvent& event );
 		void On_Mesh_Load_ButtonClick( wxCommandEvent& event );
@@ -398,8 +409,9 @@ class SerenityEditorSerenity3D_Frame : public Serenity3D_Frame
 		void On_Mesh_NewAnimation( wxCommandEvent& event );
 		void On_Mesh_DeleteAnimation( wxCommandEvent& event );
 		void On_Mesh_AnimationList_Select( wxCommandEvent& event );
+		void On_Mesh_ActiveAnimation_ComboBox( wxCommandEvent& event );
 
-		void On_Mesh_Animation_AnimationID( wxCommandEvent& event );
+		void On_Mesh_SetAnimationName( wxCommandEvent& event );
 		void On_Mesh_Animation_StartFrame( wxSpinEvent& event );
 		void On_Mesh_Animation_EndFrame( wxSpinEvent& event );
 		void On_Mesh_Animation_Speed( wxSpinEvent& event );
