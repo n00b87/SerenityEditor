@@ -8830,9 +8830,9 @@ void SerenityEditorSerenity3D_Frame::OnExitMenuSelection( wxCommandEvent& event 
 
 void SerenityEditorSerenity3D_Frame::OnAbout( wxCommandEvent& event )
 {
-    wxString about_msg = _("Serenity Game Editor")  + _("\n");
+    wxString about_msg = _("Serenity3D Game Editor for RCBasic")  + _("\n");
 
-    about_msg += _("Version: 4.12") + _("\n");
+    about_msg += _("Version: 4.14") + _("\n");
 
     preDialog();
     wxMessageBox(about_msg);
