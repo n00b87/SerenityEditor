@@ -8422,6 +8422,16 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 	if(!current_window)
 		return false;
 
+	if(meshTab_preview_obj.node)
+	{
+		if(animation_window)
+			meshTab_preview_obj.node->remove();
+		meshTab_preview_obj.node = NULL;
+	}
+	meshTab_preview_obj.project_mesh_index = -1;
+	meshTab_preview_obj.fx_material_shader_index = -1;
+	meshTab_preview_obj.animation_change = false;
+
 	project = serenity_project(pfile.GetAbsolutePath().ToStdString(), "", stage_window->GetDevice(), stage_window, animation_window, material_window, texture_window);
 
 	wxFileName tmp_dir = project.project_path;
@@ -8437,6 +8447,10 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 	stageTabGrid_current_group = -1;
 	stageTabGrid_current_actor = -1;
 
+	meshTab_selected_mesh_project_index = -1;
+	materialTab_selected_material_project_index = -1;
+	textureTab_selected_texture_project_index = -1;
+
 	m_mesh_mesh_listBox->Clear();
 	m_mesh_materialList_listBox->Clear();
 	m_meshAnimation_comboBox->Clear();
@@ -8450,7 +8464,6 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 
 	meshTab_active_animation_index = -1; //index in current mesh
 	meshTab_isPlaying = false;
-	meshTab_selected_mesh_project_index = -1;
 
 
 	m_material_material_listBox->Clear();
@@ -8478,8 +8491,6 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 	m_material_pointCloud_checkBox->SetValue(false);
 	m_material_shineness_spinCtrl->SetValue(0);
 
-	materialTab_selected_material_project_index = -1;
-
 	material_preview_camera_speed = 0.2;
 	material_preview_camera_distance = 15;
 	material_preview_light_radius = 30;
@@ -8491,8 +8502,6 @@ bool SerenityEditorSerenity3D_Frame::load_project(wxFileName pfile)
 	m_texture_textureFile_textCtrl->Clear();
 	m_texture_useColorKey_checkBox->SetValue(false);
 	m_texture_colorKey_colourPicker->SetColour(wxColour(0,0,0,0));
-
-	textureTab_selected_texture_project_index = -1;
 
 	//populate materials from project
 	for(int i = 0; i < project.materials.size(); i++)
@@ -9420,6 +9429,9 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_MeshList_Select( wxCommandEvent& ev
 
 	int n = meshTab_selected_mesh_project_index;
 
+	if(n < 0 || n >= (int)project.meshes.size())
+		return;
+
 	m_mesh_meshID_textCtrl->SetValue(wxString::FromUTF8(project.meshes[n].id_name));
 	m_mesh_meshFile_textCtrl->SetValue(wxString::FromUTF8(project.meshes[n].file));
 
@@ -9898,7 +9910,7 @@ void SerenityEditorSerenity3D_Frame::On_Mesh_MeshID( wxCommandEvent& event )
 
 	int current_list_item = m_mesh_mesh_listBox->GetSelection();
 
-	if(current_list_item < 0 && current_list_item >= m_mesh_mesh_listBox->GetCount())
+	if(current_list_item < 0 || current_list_item >= (int)m_mesh_mesh_listBox->GetCount())
 		return;
 
 	m_mesh_mesh_listBox->SetString(current_list_item, wxString::FromUTF8(project.meshes[n].id_name.c_str()));
